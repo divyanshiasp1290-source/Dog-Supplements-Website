@@ -1,0 +1,46 @@
+:root {
+  /* Modern Botanical Luxury Palette */
+  --color-evergreen: #12382D;
+  --color-midnight: #0B261F;
+  --color-ivory: #F5F0E6;
+  --color-ivory-soft: #EDE5D7;
+  --color-sage: #A6B49A;
+  --color-sage-tint: rgba(166, 180, 154, 0.18);
+  --color-gold: #B89558;
+  --color-gold-light: #D1B27A;
+  --color-terracotta: #B9785C;
+  --color-terracotta-tint: rgba(185, 120, 92, 0.14);
+
+  /* Ink & Borders */
+  --color-ink: #1C231F;
+  --color-ink-muted: #4D5750;
+  --color-white: #FFFFFF;
+  --color-border-light: rgba(18, 56, 45, 0.14);
+  --color-border-dark: rgba(245, 240, 230, 0.16);
+  --color-border-gold: rgba(184, 149, 88, 0.38);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Confident Type Scale */
+  --text-sm: 0.9375rem;    /* 15px */
+  --text-base: 1.0625rem;  /* 17px */
+  --text-lg: 1.1875rem;    /* 19px */
+  --text-xl: 1.625rem;     /* 26px */
+  --text-2xl: 2.25rem;     /* 36px */
+  --text-3xl: 3.125rem;    /* 50px */
+  --text-4xl: 4.5rem;      /* 72px */
+
+  /* Layout & Spacing */
+  --container-max: 1280px;
+  --gutter: clamp(1.35rem, 4vw, 3.5rem);
+  --section-space: clamp(5rem, 8.5vw, 8.25rem);
+  --radius-sm: 2px;
+  --radius-md: 6px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 280ms var(--ease-out);
+  --transition-slow: 680ms var(--ease-out);
+}

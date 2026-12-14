@@ -1,0 +1,522 @@
+/* 1. Deep Evergreen Campaign Hero */
+.hero-campaign {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3.5rem, 6.5vw, 5.75rem) clamp(4.5rem, 8vw, 7rem);
+  background: radial-gradient(circle at 78% 36%, #18483A 0%, var(--color-evergreen) 48%, var(--color-midnight) 100%);
+}
+
+.hero-campaign__sprig {
+  position: absolute;
+  right: -2%;
+  top: -4%;
+  width: clamp(280px, 34vw, 460px);
+  color: var(--color-gold);
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.hero-campaign__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 4.75rem);
+}
+
+.hero-campaign__title {
+  color: var(--color-ivory);
+}
+
+.hero-campaign__accent {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--color-sage);
+}
+
+.hero-campaign__subtitle {
+  margin-top: 1.75rem;
+  max-width: 44ch;
+  color: rgba(245, 240, 230, 0.82);
+}
+
+.hero-campaign__actions {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.35rem 2.25rem;
+}
+
+/* Layered Overlapping Hero Collage */
+.hero-campaign__collage {
+  position: relative;
+  padding: 2.25rem 0 2.75rem 3.5rem;
+}
+
+.hero-campaign__primary-frame {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 11;
+  border: 1px solid var(--color-border-gold);
+  box-shadow: 0 30px 64px rgba(0, 0, 0, 0.38);
+}
+
+.hero-campaign__primary-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-campaign__arch-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(136px, 14vw, 184px);
+  aspect-ratio: 4 / 5;
+  border-radius: 110px 110px 4px 4px;
+  overflow: hidden;
+  border: 2px solid var(--color-gold);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34);
+}
+
+.hero-campaign__arch-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-campaign__bottle-frame {
+  position: absolute;
+  right: 2rem;
+  bottom: 0;
+  width: clamp(142px, 15vw, 186px);
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--color-white);
+  padding: 0.65rem;
+  border: 1px solid var(--color-gold);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.36);
+  transition: transform var(--transition-base);
+}
+
+.hero-campaign__bottle-frame:hover {
+  transform: translateY(-4px);
+}
+
+.hero-campaign__bottle-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 2. Warm Ivory Story Band */
+.story-band__grid {
+  display: grid;
+  grid-template-columns: 0.98fr 1.02fr;
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5.75rem);
+}
+
+.story-band__visual {
+  position: relative;
+  padding-left: 1.75rem;
+  padding-bottom: 1.75rem;
+}
+
+.story-band__terracotta-block {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 58%;
+  height: 62%;
+  background-color: var(--color-terracotta);
+  opacity: 0.88;
+  border-radius: var(--radius-sm);
+}
+
+.story-band__media {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 24px 52px rgba(18, 56, 45, 0.14);
+}
+
+.story-band__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-band__title {
+  color: var(--color-evergreen);
+}
+
+.story-band__text {
+  margin: 1.5rem 0 2rem;
+  color: var(--color-ink-muted);
+}
+
+/* 3. Midnight Green Wellness Pillars */
+.pillars-band__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-bottom: clamp(2.75rem, 5vw, 4rem);
+}
+
+.pillars-band__title {
+  color: var(--color-ivory);
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.pillar-arch {
+  display: flex;
+  flex-direction: column;
+}
+
+.pillar-arch__media {
+  aspect-ratio: 4 / 5;
+  border-radius: 180px 180px 4px 4px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-gold);
+  background-color: var(--color-evergreen);
+  transition: transform var(--transition-base), border-color var(--transition-base);
+}
+
+.pillar-arch__media--studio {
+  background-color: var(--color-white);
+  padding: 1.75rem 1.35rem 1.25rem;
+}
+
+.pillar-arch:hover .pillar-arch__media {
+  transform: translateY(-4px);
+  border-color: var(--color-gold-light);
+}
+
+.pillar-arch__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 560ms var(--ease-out);
+}
+
+.pillar-arch__img--contain {
+  object-fit: contain;
+}
+
+.pillar-arch:hover .pillar-arch__img {
+  transform: scale(1.045);
+}
+
+.pillar-arch__meta {
+  padding-top: 1.35rem;
+}
+
+.pillar-arch__numeral {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--color-gold);
+  margin-bottom: 0.25rem;
+}
+
+.pillar-arch__title {
+  color: var(--color-ivory);
+  transition: color var(--transition-base);
+}
+
+.pillar-arch:hover .pillar-arch__title {
+  color: var(--color-gold-light);
+}
+
+.pillar-arch__caption {
+  margin: 0.45rem 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: rgba(245, 240, 230, 0.72);
+}
+
+/* 4. Featured Products (1 + 3 Asymmetric Layout) */
+.featured-showcase__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.featured-showcase__title {
+  color: var(--color-evergreen);
+}
+
+.featured-showcase__ref-note {
+  margin: 0.6rem 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.featured-ref {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
+.featured-lead {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.75rem);
+  padding-bottom: clamp(3.5rem, 6vw, 5rem);
+  margin-bottom: clamp(3.5rem, 6vw, 5rem);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.featured-lead__stage {
+  aspect-ratio: 16 / 12;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-white);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid var(--color-border-light);
+}
+
+.featured-lead__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 520ms var(--ease-out);
+}
+
+.featured-lead:hover .featured-lead__img {
+  transform: scale(1.03);
+}
+
+.featured-lead__title {
+  color: var(--color-evergreen);
+}
+
+.featured-lead__desc {
+  margin: 1.25rem 0 0.85rem;
+  color: var(--color-ink-muted);
+}
+
+.featured-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.featured-item--offset {
+  margin-top: 2.5rem;
+}
+
+.featured-item__stage {
+  display: block;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-white);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border: 1px solid var(--color-border-light);
+  transition:
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--transition-base);
+}
+
+.featured-item:hover .featured-item__stage {
+  border-color: var(--color-terracotta);
+  box-shadow: 0 20px 44px rgba(18, 56, 45, 0.1);
+  transform: translateY(-3px);
+}
+
+.featured-item__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 500ms var(--ease-out);
+}
+
+.featured-item:hover .featured-item__img {
+  transform: scale(1.035);
+}
+
+.featured-item__body {
+  padding-top: 1.35rem;
+}
+
+.featured-item__sub {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--color-terracotta);
+}
+
+.featured-item__title {
+  color: var(--color-evergreen);
+}
+
+.featured-item__desc {
+  margin: 0.6rem 0 1.15rem;
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  color: var(--color-ink-muted);
+}
+
+/* 5. Brand Philosophy Section */
+.philosophy-section {
+  overflow: hidden;
+}
+
+.philosophy-section__sprig {
+  position: absolute;
+  left: -4%;
+  bottom: -6%;
+  width: 300px;
+  color: var(--color-sage);
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.philosophy-section__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 0.94fr 1.06fr;
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.philosophy-section__title {
+  color: var(--color-ivory);
+}
+
+.philosophy-section__italic {
+  color: var(--color-gold-light);
+}
+
+.philosophy-section__text {
+  margin: 1.6rem 0 2.35rem;
+  color: rgba(245, 240, 230, 0.84);
+}
+
+.philosophy-section__visual {
+  position: relative;
+  padding-right: 1.5rem;
+  padding-top: 1.5rem;
+}
+
+.philosophy-section__accent-bar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 55%;
+  height: 55%;
+  border-top: 2px solid var(--color-terracotta);
+  border-right: 2px solid var(--color-terracotta);
+  border-top-right-radius: var(--radius-md);
+}
+
+.philosophy-section__media {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 11;
+  border: 1px solid var(--color-border-gold);
+  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.28);
+}
+
+.philosophy-section__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 6. Closing Campaign CTA */
+.closing-campaign__inner {
+  max-width: 680px;
+  text-align: center;
+}
+
+.closing-campaign__crest {
+  color: var(--color-gold);
+  margin: 0 auto 1.5rem;
+}
+
+.closing-campaign__title {
+  color: var(--color-evergreen);
+}
+
+.closing-campaign__desc {
+  margin: 1.15rem auto 2.25rem;
+  max-width: 48ch;
+  color: var(--color-ink-muted);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1080px) {
+  .pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem 2rem;
+  }
+
+  .featured-item--offset {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 920px) {
+  .hero-campaign__grid,
+  .story-band__grid,
+  .featured-lead,
+  .philosophy-section__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-campaign__collage {
+    order: -1;
+    padding: 0;
+  }
+
+  .hero-campaign__arch-frame,
+  .hero-campaign__bottle-frame {
+    display: none;
+  }
+
+  .featured-trio {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .story-band__visual {
+    padding-left: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .philosophy-section__visual {
+    padding-right: 0.75rem;
+    padding-top: 0.75rem;
+  }
+}
