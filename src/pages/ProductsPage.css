@@ -401,42 +401,6 @@
   max-width: 44ch;
 }
 
-/* Source Reference Attribution */
-.source-ref {
-  margin: 1rem 0 0;
-  font-size: 0.875rem;
-  line-height: 1.55;
-  color: var(--color-ink-muted);
-}
-
-.source-ref--dark {
-  color: rgba(245, 240, 230, 0.68);
-}
-
-.source-ref__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  color: var(--color-evergreen);
-  border-bottom: 1px solid rgba(18, 56, 45, 0.3);
-  transition: color var(--transition-base), border-color var(--transition-base);
-}
-
-.source-ref__link:hover {
-  color: var(--color-terracotta);
-  border-color: var(--color-terracotta);
-}
-
-.source-ref--dark .source-ref__link {
-  color: var(--color-gold-light);
-  border-bottom-color: rgba(209, 178, 122, 0.4);
-}
-
-.source-ref--dark .source-ref__link:hover {
-  color: var(--color-ivory);
-  border-color: var(--color-ivory);
-}
-
 .products-footnote {
   margin: 4.5rem 0 0;
   padding-top: 1.75rem;

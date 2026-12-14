@@ -158,10 +158,6 @@ export function HomePage() {
                 <h2 className="heading-editorial featured-showcase__title">
                   Designed for the Daily Bowl
                 </h2>
-                <p className="featured-showcase__ref-note">
-                  Genuine manufacturer supplement packaging shown strictly as category visual
-                  references.
-                </p>
               </div>
               <Link to="/products" className="editorial-link editorial-link--evergreen">
                 View All 10 Products
@@ -186,9 +182,6 @@ export function HomePage() {
                   <span className="kicker kicker--terracotta">Lead Collection Priority</span>
                   <h3 className="heading-feature featured-lead__title">{leadFeatured.name}</h3>
                   <p className="lead featured-lead__desc">{leadFeatured.description}</p>
-                  <p className="featured-ref">
-                    Reference: {leadFeatured.sourceManufacturer}
-                  </p>
                   <Link
                     to={`/products#${leadFeatured.id}`}
                     className="editorial-link editorial-link--evergreen"
@@ -220,7 +213,6 @@ export function HomePage() {
                     <p className="featured-item__sub">{product.subtitle}</p>
                     <h3 className="heading-item featured-item__title">{product.name}</h3>
                     <p className="featured-item__desc">{product.description}</p>
-                    <p className="featured-ref">Reference: {product.sourceManufacturer}</p>
                     <Link
                       to={`/products#${product.id}`}
                       className="editorial-link editorial-link--evergreen"

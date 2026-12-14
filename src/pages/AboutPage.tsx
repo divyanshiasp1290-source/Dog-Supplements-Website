@@ -76,14 +76,11 @@ export function AboutPage() {
               <div className="story-craft__tile story-craft__tile--offset">
                 <img
                   src="/images/products/06-fish-oil.png"
-                  alt="Reference salmon oil liquid supplement pump bottle from Garmon Corp (NaturVet)"
+                  alt="Reference salmon oil liquid supplement pump bottle"
                   loading="lazy"
                 />
               </div>
             </div>
-            <p className="story-craft__ref">
-              Visual references: Garmon Corp (NaturVet) sample powder and liquid formats.
-            </p>
           </Reveal>
 
           <Reveal className="story-craft__content" delayMs={100}>

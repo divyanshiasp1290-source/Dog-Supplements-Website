@@ -263,18 +263,6 @@
   color: var(--color-evergreen);
 }
 
-.featured-showcase__ref-note {
-  margin: 0.6rem 0 0;
-  font-size: var(--text-sm);
-  color: var(--color-ink-muted);
-}
-
-.featured-ref {
-  margin: 0 0 1rem;
-  font-size: 0.875rem;
-  color: var(--color-ink-muted);
-}
-
 .featured-lead {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
@@ -310,7 +298,7 @@
 }
 
 .featured-lead__desc {
-  margin: 1.25rem 0 0.85rem;
+  margin: 1.25rem 0 2rem;
   color: var(--color-ink-muted);
 }
 

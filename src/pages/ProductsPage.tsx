@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react';
 import { BotanicalCrest, BotanicalSprig } from '../components/BotanicalMotifs';
 import { Reveal } from '../components/Reveal';
 import {
@@ -8,29 +7,6 @@ import {
   type Product,
 } from '../data/products';
 import './ProductsPage.css';
-
-function SourceReference({
-  product,
-  dark = false,
-}: {
-  product: Product;
-  dark?: boolean;
-}) {
-  return (
-    <p className={`source-ref${dark ? ' source-ref--dark' : ''}`}>
-      Visual reference: {product.sourceManufacturer} ·{' '}
-      <a
-        href={product.sourceUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="source-ref__link"
-      >
-        {product.sourceProductTitle}
-        <ArrowUpRight size={13} aria-hidden="true" />
-      </a>
-    </p>
-  );
-}
 
 function GalleryProduct({
   product,
@@ -44,7 +20,7 @@ function GalleryProduct({
       <div className="gallery-product__stage">
         <img
           src={product.image}
-          alt={`${product.sourceProductTitle} — visual reference for ${product.name}`}
+          alt={product.name}
           className="gallery-product__img"
           loading="lazy"
         />
@@ -53,7 +29,6 @@ function GalleryProduct({
         <p className="gallery-product__sub">{product.subtitle}</p>
         <h3 className="heading-feature gallery-product__title">{product.name}</h3>
         <p className="gallery-product__desc">{product.description}</p>
-        <SourceReference product={product} dark={variant === 'dark'} />
       </div>
     </article>
   );
@@ -134,7 +109,6 @@ export function ProductsPage() {
                   Positioned as our foundational first release—designed to pair effortlessly with
                   regular daily meals without complicating your dog’s routine.
                 </p>
-                <SourceReference product={PRIORITY_PRODUCT} />
               </div>
             </article>
           </Reveal>
@@ -177,7 +151,6 @@ export function ProductsPage() {
                   <span className="kicker kicker--sage">{gutLead.subtitle}</span>
                   <h3 className="heading-feature gut-spotlight__title">{gutLead.name}</h3>
                   <p className="lead gut-spotlight__desc">{gutLead.description}</p>
-                  <SourceReference product={gutLead} dark />
                 </div>
               </article>
             </Reveal>
@@ -244,7 +217,6 @@ export function ProductsPage() {
                     <p className="editorial-row__sub">{product.subtitle}</p>
                     <h3 className="heading-editorial editorial-row__title">{product.name}</h3>
                     <p className="lead editorial-row__desc">{product.description}</p>
-                    <SourceReference product={product} />
                   </div>
                 </article>
               </Reveal>
