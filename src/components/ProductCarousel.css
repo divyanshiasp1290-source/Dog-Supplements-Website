@@ -1,0 +1,243 @@
+.sculpted-carousel {
+  outline: none;
+}
+
+.sculpted-carousel__viewport {
+  position: relative;
+  height: clamp(320px, 38vw, 430px);
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.sculpted-carousel__viewport:active {
+  cursor: grabbing;
+}
+
+.sculpted-carousel__track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.sculpted-slide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(230px, 28vw, 350px);
+  transition:
+    transform 520ms var(--ease-out),
+    opacity 460ms var(--ease-out),
+    filter 460ms var(--ease-out);
+  will-change: transform, opacity;
+}
+
+.sculpted-slide--center {
+  z-index: 3;
+  opacity: 1;
+  transform: translate(-50%, -50%) perspective(1100px) scale(1);
+}
+
+.sculpted-slide--left {
+  z-index: 2;
+  opacity: 0.56;
+  transform: translate(calc(-50% - clamp(205px, 26vw, 370px)), -50%) perspective(1100px)
+    scale(0.8) rotateY(10deg);
+}
+
+.sculpted-slide--right {
+  z-index: 2;
+  opacity: 0.56;
+  transform: translate(calc(-50% + clamp(205px, 26vw, 370px)), -50%) perspective(1100px)
+    scale(0.8) rotateY(-10deg);
+}
+
+.sculpted-slide--hidden {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.68);
+}
+
+.sculpted-slide__pedestal {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1 / 1.04;
+  border-radius: 180px 180px 14px 14px;
+  background-color: var(--color-porcelain);
+  padding: clamp(1.35rem, 2.5vw, 2.25rem);
+  overflow: hidden;
+  border: 1px solid var(--color-border-copper);
+}
+
+.sculpted-slide__pedestal--active {
+  box-shadow: var(--shadow-dark-stage), var(--inset-light);
+}
+
+.sculpted-slide__pedestal--side {
+  cursor: pointer;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+  transition: transform var(--transition-base), border-color var(--transition-base);
+}
+
+.sculpted-slide__pedestal--side:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-copper-light);
+}
+
+.sculpted-slide__arch-glow {
+  position: absolute;
+  inset: 0.65rem;
+  border-radius: 170px 170px 10px 10px;
+  background-color: transparent;
+  border: 1px solid rgba(183, 123, 85, 0.16);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sculpted-slide__img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: brightness(1.06) contrast(1.04);
+  transition: transform 420ms var(--ease-out);
+}
+
+.sculpted-slide__pedestal--active:hover .sculpted-slide__img {
+  transform: scale(1.04);
+}
+
+/* Controls & Active Info */
+.sculpted-carousel__controls-bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 620px) auto;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 4vw, 3.25rem);
+  margin-top: 2.25rem;
+}
+
+.carousel-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: rgba(248, 246, 240, 0.06);
+  border: 1px solid var(--color-border-copper);
+  color: var(--color-porcelain);
+  cursor: pointer;
+  box-shadow: var(--inset-dark);
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.carousel-nav-btn:hover {
+  background-color: var(--color-copper);
+  color: var(--color-ocean);
+  transform: translateY(-2px);
+}
+
+@keyframes detailFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sculpted-carousel__details {
+  text-align: center;
+  animation: detailFade 320ms var(--ease-out) both;
+}
+
+.sculpted-carousel__counter {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--color-copper-light);
+  margin-bottom: 0.45rem;
+}
+
+.sculpted-carousel__title {
+  color: var(--color-porcelain);
+}
+
+.sculpted-carousel__desc {
+  margin: 0.75rem auto 1.35rem;
+  max-width: 50ch;
+  color: rgba(248, 246, 240, 0.78);
+}
+
+.sculpted-carousel__dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 2rem;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 999px;
+  border: none;
+  background-color: rgba(248, 246, 240, 0.28);
+  cursor: pointer;
+  transition: width var(--transition-base), background-color var(--transition-base);
+}
+
+.carousel-dot--active {
+  width: 26px;
+  background-color: var(--color-copper-light);
+}
+
+@media (max-width: 720px) {
+  .sculpted-slide {
+    width: clamp(210px, 56vw, 250px);
+  }
+
+  .sculpted-slide--left {
+    opacity: 0.34;
+    transform: translate(calc(-50% - 190px), -50%) scale(0.72);
+  }
+
+  .sculpted-slide--right {
+    opacity: 0.34;
+    transform: translate(calc(-50% + 190px), -50%) scale(0.72);
+  }
+
+  .sculpted-carousel__controls-bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.75rem;
+  }
+
+  .carousel-nav-btn {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sculpted-slide,
+  .sculpted-carousel__details {
+    transition: none;
+    animation: none;
+  }
+}

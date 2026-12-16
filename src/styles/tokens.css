@@ -1,29 +1,45 @@
 :root {
-  /* Modern Botanical Luxury Palette */
-  --color-evergreen: #12382D;
-  --color-midnight: #0B261F;
-  --color-ivory: #F5F0E6;
-  --color-ivory-soft: #EDE5D7;
-  --color-sage: #A6B49A;
-  --color-sage-tint: rgba(166, 180, 154, 0.18);
-  --color-gold: #B89558;
-  --color-gold-light: #D1B27A;
-  --color-terracotta: #B9785C;
-  --color-terracotta-tint: rgba(185, 120, 92, 0.14);
-
-  /* Ink & Borders */
-  --color-ink: #1C231F;
-  --color-ink-muted: #4D5750;
+  /* Modern Sculpted Luxury – Pet Wellness Palette */
+  --color-teal: #123B3A;          /* Midnight Teal */
+  --color-ocean: #0C292D;         /* Deep Ocean */
+  --color-sand: #E9DDC8;          /* Champagne Sand */
+  --color-sage: #A8B9A6;          /* Soft Sage */
+  --color-copper: #B77B55;        /* Burnished Copper */
+  --color-copper-light: #D19773;  /* Warm Copper Highlight */
+  --color-porcelain: #F8F6F0;     /* Warm Porcelain */
+  --color-charcoal: #252D2C;      /* Dark Charcoal */
+  --color-charcoal-muted: #525B59;
   --color-white: #FFFFFF;
-  --color-border-light: rgba(18, 56, 45, 0.14);
-  --color-border-dark: rgba(245, 240, 230, 0.16);
-  --color-border-gold: rgba(184, 149, 88, 0.38);
+
+  /* Tints & Borders */
+  --color-sage-tint: rgba(168, 185, 166, 0.2);
+  --color-copper-tint: rgba(183, 123, 85, 0.14);
+  --color-border-light: rgba(18, 59, 58, 0.13);
+  --color-border-dark: rgba(248, 246, 240, 0.15);
+  --color-border-copper: rgba(183, 123, 85, 0.42);
+
+  /* Multi-Layer Shadow & Inset Depth System */
+  --shadow-ambient:
+    0 8px 20px rgba(12, 41, 45, 0.06),
+    0 24px 52px rgba(12, 41, 45, 0.09);
+  --shadow-sculpted:
+    0 12px 28px rgba(12, 41, 45, 0.16),
+    0 34px 72px rgba(12, 41, 45, 0.24);
+  --shadow-dark-stage:
+    0 16px 36px rgba(0, 0, 0, 0.28),
+    0 40px 84px rgba(0, 0, 0, 0.34);
+  --inset-light:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 0 0 1px rgba(18, 59, 58, 0.08);
+  --inset-dark:
+    inset 0 1px 0 rgba(248, 246, 240, 0.14),
+    inset 0 0 0 1px rgba(183, 123, 85, 0.28);
 
   /* Typography */
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Confident Type Scale */
+  /* Type Scale */
   --text-sm: 0.9375rem;    /* 15px */
   --text-base: 1.0625rem;  /* 17px */
   --text-lg: 1.1875rem;    /* 19px */
@@ -36,8 +52,8 @@
   --container-max: 1280px;
   --gutter: clamp(1.35rem, 4vw, 3.5rem);
   --section-space: clamp(5rem, 8.5vw, 8.25rem);
-  --radius-sm: 2px;
-  --radius-md: 6px;
+  --radius-sm: 3px;
+  --radius-md: 8px;
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

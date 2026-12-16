@@ -4,9 +4,15 @@ interface RevealProps {
   children: ReactNode;
   className?: string;
   delayMs?: number;
+  variant?: 'rise' | 'mask';
 }
 
-export function Reveal({ children, className = '', delayMs = 0 }: RevealProps) {
+export function Reveal({
+  children,
+  className = '',
+  delayMs = 0,
+  variant = 'rise',
+}: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -26,17 +32,20 @@ export function Reveal({ children, className = '', delayMs = 0 }: RevealProps) {
           }
         }
       },
-      { threshold: 0.02, rootMargin: '0px 0px 40px 0px' },
+      { threshold: 0.04, rootMargin: '0px 0px 36px 0px' },
     );
 
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
 
+  const variantClass = variant === 'mask' ? 'reveal-mask' : 'reveal';
+  const visibleClass = variant === 'mask' ? 'reveal-mask--visible' : 'reveal--visible';
+
   return (
     <div
       ref={ref}
-      className={`reveal${visible ? ' reveal--visible' : ''}${className ? ` ${className}` : ''}`}
+      className={`${variantClass}${visible ? ` ${visibleClass}` : ''}${className ? ` ${className}` : ''}`}
       style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
     >
       {children}

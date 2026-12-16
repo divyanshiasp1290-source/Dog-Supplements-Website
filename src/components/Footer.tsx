@@ -43,13 +43,16 @@ export function Footer() {
             <p className="site-footer__heading">Collection</p>
             <ul className="site-footer__list">
               <li>
-                <Link to="/products#daily-priority">Daily Multivitamin</Link>
+                <Link to="/products?category=launch">Daily Multivitamin</Link>
               </li>
               <li>
-                <Link to="/products#gut-health-digestion">Gut Health &amp; Digestion</Link>
+                <Link to="/products?category=gut">Gut Health &amp; Digestion</Link>
               </li>
               <li>
-                <Link to="/products#targeted-support">Targeted Wellness</Link>
+                <Link to="/products?category=joint-coat">Joint &amp; Coat</Link>
+              </li>
+              <li>
+                <Link to="/products?category=care-calm">Dental, Calm &amp; Immune</Link>
               </li>
             </ul>
           </div>

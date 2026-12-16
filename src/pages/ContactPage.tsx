@@ -63,17 +63,19 @@ export function ContactPage() {
   };
 
   return (
-    <section className="contact-stage surface--evergreen botanical-texture">
+    <section className="contact-stage surface--teal sculpted-grain">
       <BotanicalSprig className="contact-stage__sprig" />
 
       <div className="container contact-stage__grid">
         <Reveal className="contact-stage__info">
-          <span className="kicker kicker--sage">Contact Alder &amp; Hound</span>
-          <h1 className="heading-hero contact-stage__title">
+          <span className="kicker kicker--sage hero-stagger hero-stagger--1">
+            Contact Alder &amp; Hound
+          </span>
+          <h1 className="heading-hero contact-stage__title hero-stagger hero-stagger--2">
             Let’s Start a{' '}
             <span className="serif-italic contact-stage__italic">Conversation.</span>
           </h1>
-          <p className="lead contact-stage__lead">
+          <p className="lead contact-stage__lead hero-stagger hero-stagger--3">
             Reviewing the Alder &amp; Hound product concepts or brand identity? Use the interactive
             demonstration form to preview our inquiry experience.
           </p>
@@ -117,7 +119,7 @@ export function ContactPage() {
               </p>
               <button
                 type="button"
-                className="btn btn--outline-evergreen"
+                className="btn btn--outline-teal"
                 onClick={() => setSubmittedData(null)}
               >
                 Send Another Preview
@@ -196,7 +198,7 @@ export function ContactPage() {
               </div>
 
               <div className="contact-form__footer">
-                <button type="submit" className="btn btn--evergreen">
+                <button type="submit" className="btn btn--teal">
                   Submit Message
                 </button>
               </div>

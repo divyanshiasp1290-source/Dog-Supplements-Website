@@ -1,102 +1,123 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { BotanicalCrest, BotanicalSprig } from '../components/BotanicalMotifs';
+import { WaveDivider } from '../components/BotanicalMotifs';
+import { FaqAccordion, type FaqItem } from '../components/FaqAccordion';
+import { ParallaxImage } from '../components/ParallaxMedia';
+import { ProductCarousel } from '../components/ProductCarousel';
 import { Reveal } from '../components/Reveal';
-import { FEATURED_PRODUCTS, PRIORITY_PRODUCT, WELLNESS_CATEGORIES } from '../data/products';
+import { TiltStage } from '../components/TiltStage';
+import {
+  COLLECTION_PREVIEW_PRODUCTS,
+  LAUNCH_PRODUCT,
+  PRODUCTS,
+} from '../data/products';
 import './HomePage.css';
 
-export function HomePage() {
-  const [leadFeatured, ...secondaryFeatured] = FEATURED_PRODUCTS;
+const HOME_FAQ: FaqItem[] = [
+  {
+    question: 'What is Alder & Hound?',
+    answer:
+      'Alder & Hound is an informational US dog wellness brand concept focused on straightforward everyday supplements—soft chews, daily meal-topper powders, and liquid omega-3 care designed around simple daily routines.',
+  },
+  {
+    question: 'Which product is planned to launch first?',
+    answer:
+      'Dog Daily Multivitamin Soft Chews is positioned as the first intended launch product, establishing a daily nutritional foundation before expanding into gut health, mobility, skin and coat, and calming support concepts.',
+  },
+  {
+    question: 'What delivery formats are included in the collection?',
+    answer:
+      'The proposed ten-product collection spans soft chews, fine meal-topper powders that blend smoothly into food, textured dental chews, and an easy-pump liquid supplement.',
+  },
+  {
+    question: 'Are the ingredients, dosages, or packaging finalized?',
+    answer:
+      'No. This website is a client demonstration showcasing proposed product concepts. Product photographs are genuine supplier packaging references used strictly to illustrate container formats rather than finalized commercial formulations.',
+  },
+];
 
+const CAROUSEL_PRODUCTS = PRODUCTS.slice(1);
+const FORMAT_INDEX_ITEMS = [PRODUCTS[4], PRODUCTS[2], PRODUCTS[5], PRODUCTS[8]];
+
+export function HomePage() {
+  const [activeFormatIndex, setActiveFormatIndex] = useState(0);
+  const activeFormatProduct = FORMAT_INDEX_ITEMS[activeFormatIndex];
   return (
     <>
-      {/* 1. Deep Evergreen Campaign Hero */}
-      <section className="hero-campaign surface--evergreen botanical-texture">
-        <BotanicalSprig className="hero-campaign__sprig" />
+      {/* 1. Full-Bleed Atmospheric Dog Lifestyle Hero */}
+      <section className="hero-sculpted">
+        <img
+          src="/images/real-hero-golden.jpg"
+          alt="Happy adult golden retriever outdoors in warm natural sunlight"
+          className="hero-sculpted__bg-img hero-bg-in"
+          loading="eager"
+        />
+        <div className="hero-sculpted__scrim" aria-hidden="true" />
 
-        <div className="container hero-campaign__grid">
-          <div className="hero-campaign__copy">
-            <span className="kicker kicker--sage">Alder &amp; Hound Botanical Wellness</span>
-            <h1 className="heading-hero hero-campaign__title">
-              Better Everyday Care.{' '}
-              <span className="serif-italic hero-campaign__accent">
-                Happier Days Together.
+        <div className="container hero-sculpted__inner">
+          <div className="hero-sculpted__copy">
+            <div className="hero-sculpted__rule-row hero-stagger hero-stagger--1">
+              <span className="hero-sculpted__copper-rule" aria-hidden="true" />
+              <span className="hero-sculpted__brand-line">Alder &amp; Hound</span>
+            </div>
+
+            <h1 className="heading-hero hero-sculpted__title">
+              <span className="hero-stagger hero-stagger--2">A Little More Wellness</span>{' '}
+              <span className="serif-italic hero-sculpted__accent hero-stagger hero-stagger--3">
+                in Every Wag.
               </span>
             </h1>
-            <p className="lead hero-campaign__subtitle">
-              Thoughtfully crafted daily supplement concepts designed to bring calm, consistent
-              nutritional support to every season of your dog’s life.
+
+            <p className="lead hero-sculpted__subtitle hero-stagger hero-stagger--4">
+              Thoughtfully considered everyday nutrition for the dogs who make life better.
             </p>
-            <div className="hero-campaign__actions">
-              <Link to="/products" className="btn btn--gold">
-                Explore Products
+
+            <div className="hero-sculpted__actions hero-stagger hero-stagger--5">
+              <Link to="/products" className="btn btn--copper hero-sculpted__cta">
+                Explore Our Products
                 <ArrowRight size={17} aria-hidden="true" />
               </Link>
-              <Link to="/about" className="editorial-link editorial-link--ivory">
-                Discover Our Story
+              <Link to="/about" className="editorial-link editorial-link--porcelain">
+                Discover Our Approach
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
           </div>
-
-          <div className="hero-campaign__collage">
-            <div className="hero-campaign__primary-frame">
-              <img
-                src="/images/hero-dog.jpg"
-                alt="Happy golden retriever resting on a sunlit wooden terrace overlooking green gardens"
-                className="hero-campaign__primary-img"
-              />
-            </div>
-
-            <div className="hero-campaign__arch-frame">
-              <img
-                src="/images/cat-daily-nutrition.jpg"
-                alt="Healthy mixed-breed dog resting indoors in morning sunlight"
-                className="hero-campaign__arch-img"
-              />
-            </div>
-
-            <Link
-              to="/products#daily-priority"
-              className="hero-campaign__bottle-frame"
-              aria-label={`Explore ${PRIORITY_PRODUCT.name} (visual reference)`}
-            >
-              <img
-                src={PRIORITY_PRODUCT.image}
-                alt={`${PRIORITY_PRODUCT.sourceProductTitle} — visual reference for ${PRIORITY_PRODUCT.name}`}
-                className="hero-campaign__bottle-img"
-              />
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* 2. Asymmetrical Warm Ivory Story Band */}
-      <section className="section surface--ivory story-band">
-        <div className="container story-band__grid">
-          <Reveal className="story-band__visual">
-            <div className="story-band__terracotta-block" aria-hidden="true" />
-            <div className="story-band__media">
+      {/* 2. Brand Introduction (Warm Porcelain with Sculpted Circular Crop) */}
+      <section className="section surface--porcelain intro-sculpted">
+        <div className="container intro-sculpted__grid">
+          <Reveal variant="mask" className="intro-sculpted__visual">
+            <div className="intro-sculpted__sage-halo" aria-hidden="true" />
+            <div className="intro-sculpted__copper-ring" aria-hidden="true" />
+            <div className="intro-sculpted__circle">
               <img
-                src="/images/about-lifestyle.jpg"
-                alt="Adult dog resting beside its owner on wide-plank oak floors"
-                className="story-band__img"
+                src="/images/real-hero-golden-alt.jpg"
+                alt="Golden retriever sitting calmly on a sunlit garden path under green trees"
+                className="intro-sculpted__img"
+                loading="lazy"
               />
             </div>
           </Reveal>
 
-          <Reveal className="story-band__content" delayMs={100}>
-            <span className="kicker kicker--terracotta">Everyday Philosophy</span>
-            <h2 className="heading-editorial story-band__title">
+          <Reveal className="intro-sculpted__copy" delayMs={80}>
+            <span className="section-numeral" aria-hidden="true">
+              01
+            </span>
+            <span className="kicker kicker--copper">Brand Philosophy</span>
+            <h2 className="heading-editorial intro-sculpted__title">
               Care that feels as natural as a morning walk.
             </h2>
-            <p className="lead story-band__text">
-              Dogs thrive on steady, unhurried rituals—balanced meals, familiar paths outdoors, and
-              attentive care that never feels clinical or overwhelming. Alder &amp; Hound brings
-              together approachable soft chews, meal-topper powders, and omega-3 liquids crafted
-              to belong quietly beside the daily bowl.
+            <p className="lead intro-sculpted__text">
+              Dogs thrive on steady, unhurried rituals—nourishing meals, familiar outdoor paths,
+              and attentive care that never feels clinical or overwhelming. Alder &amp; Hound brings
+              together approachable soft chews, powders, and liquid toppers sculpted around daily
+              life.
             </p>
-            <Link to="/about" className="editorial-link editorial-link--evergreen">
+            <Link to="/about" className="editorial-link editorial-link--teal">
               Read Our Story
               <ArrowRight size={15} aria-hidden="true" />
             </Link>
@@ -104,184 +125,227 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3. Midnight Green Wellness Pillars (Arched Botanical Gallery) */}
-      <section className="section surface--midnight botanical-texture pillars-band">
-        <div className="container">
-          <Reveal>
-            <div className="pillars-band__head">
-              <div>
-                <span className="kicker">Four Pillars of Care</span>
-                <h2 className="heading-editorial pillars-band__title">
-                  Targeted Support for Every Routine
-                </h2>
-              </div>
-              <Link to="/products" className="editorial-link editorial-link--ivory">
-                Explore the Full Collection
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-            </div>
+      {/* 3. Featured Launch Product Pedestal Stage (Champagne Sand) */}
+      <section className="section surface--sand launch-stage-band">
+        <div className="container launch-stage__grid">
+          <Reveal className="launch-stage__copy">
+            <span className="section-numeral" aria-hidden="true">
+              02
+            </span>
+            <span className="kicker kicker--copper">First Intended Launch Product</span>
+            <h2 className="heading-editorial launch-stage__title">{LAUNCH_PRODUCT.name}</h2>
+            <p className="launch-stage__sub">{LAUNCH_PRODUCT.subtitle}</p>
+            <div className="launch-stage__rule" aria-hidden="true" />
+            <p className="lead launch-stage__desc">{LAUNCH_PRODUCT.description}</p>
+            <p className="launch-stage__note">
+              Presented on our flagship pedestal as the first planned introduction—designed to fit
+              comfortably alongside regular meals before expanding into targeted future categories.
+            </p>
+            <Link to={`/products#${LAUNCH_PRODUCT.id}`} className="btn btn--teal">
+              Explore Launch Concept
+              <ArrowRight size={17} aria-hidden="true" />
+            </Link>
           </Reveal>
 
-          <div className="pillars-grid">
-            {WELLNESS_CATEGORIES.map((category, index) => (
-              <Reveal key={category.title} delayMs={index * 70}>
-                <Link to={category.href} className="pillar-arch">
-                  <div
-                    className={`pillar-arch__media${category.isStudioProduct ? ' pillar-arch__media--studio' : ''}`}
-                  >
-                    <img
-                      src={category.image}
-                      alt={category.alt}
-                      className={`pillar-arch__img${category.isStudioProduct ? ' pillar-arch__img--contain' : ''}`}
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="pillar-arch__meta">
-                    <span className="pillar-arch__numeral">{category.numeral}</span>
-                    <h3 className="heading-item pillar-arch__title">{category.title}</h3>
-                    <p className="pillar-arch__caption">{category.caption}</p>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal variant="mask" className="launch-stage__pedestal-wrap" delayMs={90}>
+            <div className="launch-stage__backdrop-arch" aria-hidden="true" />
+            <TiltStage className="launch-stage__pedestal" maxTilt={5}>
+              <div className="launch-stage__plinth" aria-hidden="true" />
+              <img
+                src={LAUNCH_PRODUCT.image}
+                alt={LAUNCH_PRODUCT.name}
+                className="launch-stage__img"
+                loading="lazy"
+              />
+            </TiltStage>
+          </Reveal>
         </div>
       </section>
 
-      {/* 4. Featured Products (1 + 3 Asymmetric Editorial Showcase on Warm Ivory) */}
-      <section className="section surface--ivory featured-showcase">
+      {/* 4. Interactive Sliding Product Carousel (Deep Ocean) */}
+      <section className="section surface--ocean sculpted-grain carousel-band">
         <div className="container">
           <Reveal>
-            <div className="featured-showcase__head">
+            <div className="carousel-band__head">
               <div>
-                <span className="kicker kicker--terracotta">Signature Formulations</span>
-                <h2 className="heading-editorial featured-showcase__title">
-                  Designed for the Daily Bowl
+                <span className="section-numeral section-numeral--light" aria-hidden="true">
+                  03
+                </span>
+                <span className="kicker">Interactive Showcase</span>
+                <h2 className="heading-editorial carousel-band__title">
+                  Explore the Proposed Collection
                 </h2>
               </div>
-              <Link to="/products" className="editorial-link editorial-link--evergreen">
-                View All 10 Products
+              <Link to="/products" className="editorial-link editorial-link--porcelain">
+                View Complete Collection
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
           </Reveal>
 
-          {/* Lead Product Wide Feature */}
-          {leadFeatured && (
-            <Reveal>
-              <article className="featured-lead">
-                <div className="featured-lead__stage">
+          <Reveal delayMs={80}>
+            <ProductCarousel products={CAROUSEL_PRODUCTS} />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 5. Interactive Editorial Format Index Showcase (Warm Porcelain) */}
+      <section className="section surface--porcelain format-band">
+        <div className="container">
+          <Reveal>
+            <div className="format-band__head">
+              <div>
+                <span className="section-numeral" aria-hidden="true">
+                  04
+                </span>
+                <span className="kicker kicker--copper">Sculpted Editorial Pairings</span>
+                <h2 className="heading-editorial format-band__title">
+                  Varied Formats for Everyday Needs
+                </h2>
+              </div>
+              <Link to="/products" className="editorial-link editorial-link--teal">
+                Filter All 10 Concepts
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+          </Reveal>
+
+          <div className="format-showcase">
+            {/* Left Hairline Editorial Index (Zero Box Cards) */}
+            <Reveal className="format-index">
+              <div className="format-index__list" role="tablist" aria-label="Select featured format">
+                {FORMAT_INDEX_ITEMS.map((product, index) => {
+                  const isActive = index === activeFormatIndex;
+                  return (
+                    <button
+                      key={product.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`format-row${isActive ? ' format-row--active' : ''}`}
+                      onMouseEnter={() => setActiveFormatIndex(index)}
+                      onFocus={() => setActiveFormatIndex(index)}
+                      onClick={() => setActiveFormatIndex(index)}
+                    >
+                      <span className="format-row__num" aria-hidden="true">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <div className="format-row__content">
+                        <span className="format-row__area">{product.focusArea}</span>
+                        <h3 className="heading-item format-row__title">{product.name}</h3>
+                        <p className="format-row__desc">{product.description}</p>
+                      </div>
+                      <ArrowRight
+                        size={17}
+                        className="format-row__indicator"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </Reveal>
+
+            {/* Right Interactive Sculpted Plinth Stage */}
+            <Reveal variant="mask" className="format-stage-col" delayMs={80}>
+              <TiltStage className="format-stage" maxTilt={3.5}>
+                <div className="format-stage__canvas">
                   <img
-                    src={leadFeatured.image}
-                    alt={`${leadFeatured.sourceProductTitle} — visual reference for ${leadFeatured.name}`}
-                    className="featured-lead__img"
+                    key={activeFormatProduct.id}
+                    src={activeFormatProduct.image}
+                    alt={activeFormatProduct.name}
+                    className="format-stage__img"
                     loading="lazy"
                   />
                 </div>
-                <div className="featured-lead__body">
-                  <span className="kicker kicker--terracotta">Lead Collection Priority</span>
-                  <h3 className="heading-feature featured-lead__title">{leadFeatured.name}</h3>
-                  <p className="lead featured-lead__desc">{leadFeatured.description}</p>
+                <div key={`${activeFormatProduct.id}-meta`} className="format-stage__footer">
+                  <div>
+                    <span className="format-stage__sub">{activeFormatProduct.subtitle}</span>
+                    <p className="format-stage__name">{activeFormatProduct.name}</p>
+                  </div>
                   <Link
-                    to={`/products#${leadFeatured.id}`}
-                    className="editorial-link editorial-link--evergreen"
+                    to={`/products#${activeFormatProduct.id}`}
+                    className="btn btn--teal format-stage__cta"
                   >
-                    Explore Product
-                    <ArrowRight size={15} aria-hidden="true" />
+                    Explore Concept
+                    <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                 </div>
-              </article>
+              </TiltStage>
             </Reveal>
-          )}
-
-          {/* Supporting 3 Editorial Products */}
-          <div className="featured-trio">
-            {secondaryFeatured.map((product, index) => (
-              <Reveal key={product.id} delayMs={index * 80}>
-                <article
-                  className={`featured-item${index === 1 ? ' featured-item--offset' : ''}`}
-                >
-                  <Link to={`/products#${product.id}`} className="featured-item__stage">
-                    <img
-                      src={product.image}
-                      alt={`${product.sourceProductTitle} — visual reference for ${product.name}`}
-                      className="featured-item__img"
-                      loading="lazy"
-                    />
-                  </Link>
-                  <div className="featured-item__body">
-                    <p className="featured-item__sub">{product.subtitle}</p>
-                    <h3 className="heading-item featured-item__title">{product.name}</h3>
-                    <p className="featured-item__desc">{product.description}</p>
-                    <Link
-                      to={`/products#${product.id}`}
-                      className="editorial-link editorial-link--evergreen"
-                    >
-                      Explore Product
-                      <ArrowRight size={15} aria-hidden="true" />
-                    </Link>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
           </div>
         </div>
       </section>
 
-      {/* 5. Deep Evergreen Brand Philosophy */}
-      <section className="section surface--evergreen botanical-texture philosophy-section">
-        <BotanicalSprig className="philosophy-section__sprig" />
+      <WaveDivider fillColor="var(--color-teal)" backgroundColor="var(--color-porcelain)" />
 
-        <div className="container philosophy-section__grid">
-          <Reveal className="philosophy-section__copy">
-            <span className="kicker">Our Philosophy</span>
-            <h2 className="heading-editorial philosophy-section__title">
-              Wellness Is Built Into{' '}
-              <span className="serif-italic philosophy-section__italic">
-                Every Little Moment.
-              </span>
-            </h2>
-            <p className="lead philosophy-section__text">
-              Good care isn’t reserved for special occasions. It lives in unhurried routines—the
-              morning scoop beside breakfast, afternoon sunlight on the porch, and quiet habits
-              that help keep dogs comfortable and bright through every stage of life.
-            </p>
-            <Link to="/about" className="btn btn--outline-ivory">
-              Explore Our Story
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </Reveal>
+      {/* 6. Wide Lifestyle Storytelling (Midnight Teal) */}
+      <section className="section surface--teal sculpted-grain lifestyle-band">
+        <div className="container">
+          <div className="lifestyle-band__grid">
+            <Reveal variant="mask" className="lifestyle-band__media-wrap">
+              <div className="lifestyle-band__copper-edge" aria-hidden="true" />
+              <div className="lifestyle-band__media">
+                <ParallaxImage
+                  src="/images/real-owner-dog-walk.jpg"
+                  alt="Dog and owner walking together along a sunlit countryside path at golden hour"
+                  intensity={16}
+                />
+              </div>
+            </Reveal>
 
-          <Reveal className="philosophy-section__visual" delayMs={100}>
-            <div className="philosophy-section__accent-bar" aria-hidden="true" />
-            <div className="philosophy-section__media">
-              <img
-                src="/images/life-stages.jpg"
-                alt="Young Australian Shepherd and senior yellow Labrador resting together on garden lawn"
-                className="philosophy-section__img"
-                loading="lazy"
-              />
-            </div>
-          </Reveal>
+            <Reveal className="lifestyle-band__content" delayMs={90}>
+              <span className="kicker">Life Together</span>
+              <h2 className="heading-editorial lifestyle-band__title">
+                Wellness Is Built Into{' '}
+                <span className="serif-italic lifestyle-band__italic">
+                  Every Little Moment.
+                </span>
+              </h2>
+              <p className="lead lifestyle-band__text">
+                Good care isn’t saved for special occasions. It lives in the quiet rhythm of shared
+                walks, afternoon sun by the window, and simple daily habits that support comfort and
+                vitality from year to year.
+              </p>
+              <div className="lifestyle-band__preview-strip">
+                {COLLECTION_PREVIEW_PRODUCTS.map((item) => (
+                  <Link
+                    key={item.id}
+                    to={`/products#${item.id}`}
+                    className="lifestyle-band__mini-chip"
+                  >
+                    {item.focusArea}
+                  </Link>
+                ))}
+              </div>
+              <Link to="/about" className="btn btn--outline-porcelain">
+                Read Our Story
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* 6. Closing Campaign CTA */}
-      <section className="section surface--ivory-soft closing-campaign">
-        <div className="container closing-campaign__inner">
-          <Reveal>
-            <BotanicalCrest className="closing-campaign__crest" />
-            <h2 className="heading-editorial closing-campaign__title">
-              Explore the Complete Ten-Product Range
+      {/* 7. FAQ Accordion (Champagne Sand) */}
+      <section className="section surface--sand faq-band">
+        <div className="container faq-band__grid">
+          <Reveal className="faq-band__intro">
+            <span className="section-numeral" aria-hidden="true">
+              05
+            </span>
+            <span className="kicker kicker--copper">Questions &amp; Context</span>
+            <h2 className="heading-editorial faq-band__title">
+              Thoughtful Answers About Our Concept
             </h2>
-            <p className="lead closing-campaign__desc">
-              Discover our coordinated soft chews, daily gut-health powders, and liquid omega-3
-              supplement concepts.
+            <p className="lead faq-band__desc">
+              Clear details on the Alder &amp; Hound collection roadmap, formats, and demonstration
+              scope.
             </p>
-            <Link to="/products" className="btn btn--evergreen">
-              Explore Products
-              <ArrowRight size={17} aria-hidden="true" />
-            </Link>
+          </Reveal>
+
+          <Reveal delayMs={80}>
+            <FaqAccordion items={HOME_FAQ} />
           </Reveal>
         </div>
       </section>

@@ -1,174 +1,606 @@
-/* 1. Story Hero */
+/* Self-contained entrance & ambient animations for Our Story */
+@keyframes storyFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes storyBgReveal {
+  from {
+    opacity: 0.72;
+    transform: scale(1.045);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes storyOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes stagePanelFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.story-stagger {
+  animation: storyFadeUp 620ms var(--ease-out) both;
+}
+
+.story-stagger--1 {
+  animation-delay: 40ms;
+}
+
+.story-stagger--2 {
+  animation-delay: 110ms;
+}
+
+.story-stagger--3 {
+  animation-delay: 190ms;
+}
+
+.story-stagger--4 {
+  animation-delay: 270ms;
+}
+
+.story-stagger--5 {
+  animation-delay: 340ms;
+}
+
+.story-bg-in {
+  animation: storyBgReveal 920ms var(--ease-out) both;
+}
+
+/* 1. Clean Full-Bleed Background Photography Hero */
 .story-hero {
   position: relative;
   overflow: hidden;
-  padding-block: clamp(3.5rem, 6.5vw, 5.75rem);
-  background: radial-gradient(circle at 80% 35%, #174638 0%, var(--color-evergreen) 52%, var(--color-midnight) 100%);
+  display: flex;
+  align-items: center;
+  min-height: clamp(540px, 78vh, 720px);
+  padding-block: clamp(4.25rem, 8vw, 6.75rem);
+  background-color: var(--color-ocean);
+  color: var(--color-porcelain);
 }
 
-.story-hero__sprig {
+.story-hero__bg-img {
   position: absolute;
-  left: -3%;
-  bottom: -6%;
-  width: 320px;
-  color: var(--color-gold);
-  opacity: 0.13;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 64% 32%;
+  z-index: 0;
+}
+
+.story-hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    98deg,
+    rgba(12, 41, 45, 0.88) 0%,
+    rgba(12, 41, 45, 0.72) 40%,
+    rgba(12, 41, 45, 0.28) 70%,
+    rgba(12, 41, 45, 0.14) 100%
+  );
   pointer-events: none;
 }
 
-.story-hero__grid {
+.story-hero__inner {
   position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 0.94fr 1.06fr;
-  align-items: center;
-  gap: clamp(2.5rem, 5.5vw, 5rem);
+  z-index: 2;
+  width: 100%;
+}
+
+.story-hero__copy {
+  max-width: 560px;
+}
+
+.story-hero__eyebrow {
+  display: block;
+  margin-bottom: 1.15rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-copper-light);
 }
 
 .story-hero__title {
-  color: var(--color-ivory);
+  color: var(--color-porcelain);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.story-hero__line {
+  display: block;
+}
+
+.story-hero__line + .story-hero__line {
+  margin-top: 0.15rem;
 }
 
 .story-hero__italic {
+  font-style: italic;
+  font-weight: 400;
   color: var(--color-sage);
 }
 
 .story-hero__desc {
-  margin-top: 1.5rem;
-  max-width: 45ch;
-  color: rgba(245, 240, 230, 0.84);
+  margin-top: 1.55rem;
+  max-width: 42ch;
+  color: rgba(248, 246, 240, 0.88);
 }
 
-.story-hero__media {
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  border: 1px solid var(--color-border-gold);
-  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.34);
+.story-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2.25rem;
+  margin-top: 2.25rem;
 }
 
-.story-hero__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.story-hero__cta:hover {
+  transform: translateY(-2px);
 }
 
-/* 2. Warm Ivory Essay */
+/* 2. Warm Porcelain Philosophy */
+.story-philosophy {
+  scroll-margin-top: 84px;
+}
+
 .story-essay {
   display: grid;
-  grid-template-columns: 0.88fr 1.12fr;
-  align-items: start;
-  gap: clamp(2rem, 5.5vw, 5.5rem);
-}
-
-.story-essay__title {
-  color: var(--color-evergreen);
-}
-
-.story-essay__body-col {
-  padding-top: 0.5rem;
-  border-top: 1px solid var(--color-terracotta);
-}
-
-.story-essay__p {
-  margin: 1.5rem 0 0;
-  color: var(--color-ink);
-}
-
-.story-essay__p-secondary {
-  margin: 1.25rem 0 0;
-  color: var(--color-ink-muted);
-}
-
-.story-essay__crest {
-  margin-top: 2.25rem;
-  color: var(--color-gold);
-}
-
-/* 3. Midnight Green Format Craft */
-.story-craft__grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
   align-items: center;
   gap: clamp(2.5rem, 5.5vw, 5.5rem);
 }
 
-.story-craft__pair {
+.story-essay__title {
+  color: var(--color-teal);
+}
+
+.story-essay__p {
+  margin: 1.4rem 0 0;
+  color: var(--color-charcoal-muted);
+}
+
+.story-pillars {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.story-pillar {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  align-items: start;
+  grid-template-columns: 32px 1fr;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 1.05rem;
+  border-bottom: 1px solid var(--color-border-light);
+  transition: padding-left var(--transition-base), border-color var(--transition-base);
+}
+
+.story-pillar:hover {
+  padding-left: 0.4rem;
+  border-bottom-color: var(--color-copper);
+}
+
+.story-pillar__num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--color-copper);
+}
+
+.story-pillar__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-teal);
+}
+
+.story-pillar__detail {
+  margin: 0.25rem 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--color-charcoal-muted);
+}
+
+.story-essay__crest {
+  margin-top: 2rem;
+  color: var(--color-copper);
+}
+
+.story-essay__arch-wrap {
+  position: relative;
+  padding: 1.35rem 1.25rem 0.5rem 0;
+}
+
+.story-essay__sage-backdrop {
+  position: absolute;
+  inset: 0 0 1.35rem 1.75rem;
+  border-radius: 230px 230px 10px 10px;
+  background-color: var(--color-sage-tint);
+  pointer-events: none;
+}
+
+.story-essay__copper-outline {
+  position: absolute;
+  inset: 0.65rem 0.55rem 0.7rem 1rem;
+  border-radius: 230px 230px 10px 10px;
+  border: 1px solid var(--color-border-copper);
+  pointer-events: none;
+}
+
+.story-essay__arch {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 4 / 4.85;
+  border-radius: 220px 220px 8px 8px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-copper);
+  box-shadow: var(--shadow-sculpted);
+}
+
+.story-essay__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 640ms var(--ease-out);
+}
+
+.story-essay__arch-wrap:hover .story-essay__img {
+  transform: scale(1.04);
+}
+
+/* 3. Deep Ocean Format Craft (Interactive 3D Trio) */
+.story-craft__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(2.5rem, 5.5vw, 5.25rem);
+}
+
+.story-craft__trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(0.85rem, 1.8vw, 1.35rem);
+}
+
+.story-craft__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.story-craft__card--center {
+  transform: translateY(-20px);
 }
 
 .story-craft__tile {
-  aspect-ratio: 1 / 1.08;
-  border-radius: var(--radius-md);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1 / 1.12;
+  border-radius: 140px 140px 12px 12px;
   overflow: hidden;
-  background-color: var(--color-white);
-  padding: 1.35rem;
-  border: 1px solid var(--color-border-gold);
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+  background-color: var(--color-porcelain);
+  padding: clamp(0.85rem, 1.8vw, 1.35rem);
+  border: 1px solid var(--color-border-copper);
+  box-shadow: var(--shadow-dark-stage), var(--inset-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.story-craft__tile--offset {
-  margin-top: 2.25rem;
+.story-craft__tile--featured {
+  aspect-ratio: 1 / 1.22;
+  border-color: var(--color-copper-light);
 }
 
 .story-craft__tile img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: brightness(1.05) contrast(1.03);
+  transition: transform 420ms var(--ease-out);
+}
+
+.story-craft__card:hover .story-craft__tile img {
+  transform: scale(1.05);
+}
+
+.story-craft__label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--color-copper-light);
+  text-align: center;
+  transition: color var(--transition-base);
+}
+
+.story-craft__card:hover .story-craft__label {
+  color: var(--color-porcelain);
 }
 
 .story-craft__title {
-  color: var(--color-ivory);
+  color: var(--color-porcelain);
 }
 
 .story-craft__text {
-  margin-top: 1.5rem;
-  color: rgba(245, 240, 230, 0.82);
+  margin: 1.5rem 0 2rem;
+  color: rgba(248, 246, 240, 0.82);
 }
 
-/* 4. Chapters */
+/* 4. Champagne Sand: Interactive Life-Stage Rhythm */
+.story-chapters {
+  overflow-x: clip;
+}
+
 .story-chapters__grid {
   display: grid;
-  grid-template-columns: 0.94fr 1.06fr;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   align-items: center;
   gap: clamp(2.5rem, 5.5vw, 5.25rem);
 }
 
 .story-chapters__title {
-  color: var(--color-evergreen);
+  color: var(--color-teal);
 }
 
-.story-chapters__text {
+.stage-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin-top: 2rem;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.stage-tab {
+  position: relative;
+  padding: 0.75rem 0;
+  background: none;
+  border: none;
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--color-charcoal-muted);
+  cursor: pointer;
+  transition: color var(--transition-base);
+}
+
+.stage-tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: var(--color-copper);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 280ms var(--ease-out);
+}
+
+.stage-tab:hover {
+  color: var(--color-teal);
+}
+
+.stage-tab--active {
+  color: var(--color-teal);
+  font-weight: 600;
+}
+
+.stage-tab--active::after {
+  transform: scaleX(1);
+}
+
+.stage-panel {
   margin: 1.5rem 0 2.25rem;
-  color: var(--color-ink-muted);
+  min-height: 112px;
+  animation: stagePanelFade 320ms var(--ease-out) both;
 }
 
-.story-chapters__media {
-  border-radius: var(--radius-md);
+.stage-panel__sub {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.125rem;
+  color: var(--color-copper);
+  margin-bottom: 0.45rem;
+}
+
+.stage-panel__text {
+  color: var(--color-charcoal-muted);
+}
+
+.story-chapters__visual {
+  display: flex;
+  justify-content: center;
+}
+
+.story-chapters__circle-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.75rem;
+  width: min(100%, 460px);
+}
+
+.story-chapters__sage-halo {
+  position: absolute;
+  inset: 0.6rem 2.25rem 0.4rem 0.4rem;
+  border-radius: 50%;
+  background-color: var(--color-sage-tint);
+  pointer-events: none;
+}
+
+.story-chapters__orbit-ring {
+  position: absolute;
+  inset: 0.35rem;
+  border-radius: 50%;
+  border: 1px dashed rgba(183, 123, 85, 0.42);
+  pointer-events: none;
+  animation: storyOrbitSpin 38s linear infinite;
+}
+
+.story-chapters__circle {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
   overflow: hidden;
-  aspect-ratio: 16 / 11;
-  border: 1px solid var(--color-border-light);
-  box-shadow: 0 24px 52px rgba(18, 56, 45, 0.12);
+  border: 2px solid var(--color-porcelain);
+  box-shadow: var(--shadow-sculpted);
+  animation: stagePanelFade 380ms var(--ease-out) both;
 }
 
 .story-chapters__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 640ms var(--ease-out);
 }
 
-@media (max-width: 920px) {
-  .story-hero__grid,
+.story-chapters__circle-stage:hover .story-chapters__img {
+  transform: scale(1.045);
+}
+
+.story-chapters__stage-tag {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.5rem;
+  z-index: 2;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background-color: var(--color-teal);
+  color: var(--color-porcelain);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  border: 1px solid var(--color-border-copper);
+  box-shadow: var(--shadow-ambient);
+}
+
+/* 5. Closing Midnight Teal Editorial Invitation */
+.story-closing__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.story-closing__title {
+  color: var(--color-porcelain);
+  max-width: 18ch;
+}
+
+.story-closing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+}
+
+@media (max-width: 960px) {
+  .story-hero {
+    min-height: 520px;
+  }
+
+  .story-hero__bg-img {
+    object-position: 60% 28%;
+  }
+
+  .story-hero__scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(12, 41, 45, 0.62) 0%,
+      rgba(12, 41, 45, 0.8) 100%
+    );
+  }
+
   .story-essay,
   .story-craft__grid,
   .story-chapters__grid {
     grid-template-columns: 1fr;
   }
 
-  .story-craft__tile--offset {
-    margin-top: 0;
+  .story-craft__card--center {
+    transform: translateY(-10px);
+  }
+}
+
+@media (max-width: 600px) {
+  .story-hero {
+    min-height: 480px;
+    padding-block: 3.5rem 4rem;
+    align-items: flex-end;
+  }
+
+  .story-hero__bg-img {
+    object-position: 54% 25%;
+  }
+
+  .story-hero__scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(12, 41, 45, 0.42) 0%,
+      rgba(12, 41, 45, 0.78) 55%,
+      rgba(12, 41, 45, 0.92) 100%
+    );
+  }
+
+  .story-craft__trio {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .story-craft__card--center {
+    transform: none;
+  }
+
+  .story-craft__tile {
+    max-width: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-stagger,
+  .story-bg-in,
+  .story-chapters__orbit-ring,
+  .story-chapters__circle,
+  .stage-panel {
+    animation: none;
+  }
+
+  .story-hero__cta {
+    transition: none;
   }
 }
